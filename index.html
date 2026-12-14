@@ -7,15 +7,13 @@
 <meta name="theme-color" content="#f8eeee">
 <title>A Special Day ♡</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
 :root {
-    --maroon: #741b3b;
-    --deep: #541329;
-    --pink: #f7dce7;
+    --maroon: #65132b;
+    --dark-maroon: #500d23;
+    --pink: #f5b5c8;
     --white: #fffafa;
 }
 
@@ -25,146 +23,154 @@
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
 body {
     min-height: 100vh;
     font-family: 'Poppins', sans-serif;
+    background: #f8eeee;
     color: var(--maroon);
     overflow-x: hidden;
-    background: #f9eeee;
-    position: relative;
+    isolation: isolate;
 }
 
-/* FULL SCREEN PHOTO BACKGROUND */
+/* =================================
+   FIXED PHOTO BACKGROUND
+   Stays still while the page scrolls
+================================= */
 
-body::before {
-    content: "";
+#photo-background {
     position: fixed;
-    inset: -20px;
+    inset: -8px;
     z-index: -2;
-
-    background-image: url("./her-photo.jpg");
-    background-position: center 38%;
+    background-image: url("her-photo.jpg");
+    background-position: center 35%;
     background-size: cover;
     background-repeat: no-repeat;
-
-    filter: blur(13px);
-    transform: scale(1.08);
-    opacity: 0.48;
+    filter: blur(2px);
+    opacity: 0.72;
+    pointer-events: none;
+    transform: scale(1.02);
 }
 
-/* SOFT WHITE PINK OVERLAY */
-
-body::after {
-    content: "";
+#photo-overlay {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: rgba(255, 247, 247, 0.57);
+    background: rgba(255, 244, 244, 0.38);
     pointer-events: none;
 }
 
-/* MAIN PAGE */
+/* =================================
+   MAIN PAGE
+================================= */
 
 .page {
-    width: 100%;
-    min-height: 100vh;
-    padding: 25px 4% 110px;
     position: relative;
     z-index: 1;
+    min-height: 100vh;
+    padding: 28px 4% 110px;
 }
 
 .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 35px;
+    margin-bottom: 38px;
     gap: 12px;
 }
 
-.topbar h1 {
+.brand {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(23px, 5vw, 34px);
+    font-size: clamp(24px, 5vw, 36px);
     font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .love-label {
-    border: 1px solid #e4c3cf;
-    background: rgba(255,255,255,0.78);
-    border-radius: 50px;
-    padding: 11px 19px;
-    white-space: nowrap;
+    background: rgba(255,255,255,.82);
+    border: 1px solid #e8cbd2;
+    border-radius: 40px;
+    padding: 12px 22px;
     font-size: 14px;
+    white-space: nowrap;
 }
 
-/* COUNTDOWN CARD */
+/* =================================
+   COUNTDOWN CARD
+================================= */
 
 .hero {
     position: relative;
-    isolation: isolate;
     overflow: hidden;
-    border-radius: 35px;
-    padding: clamp(35px, 7vw, 65px) 24px;
+    isolation: isolate;
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: clamp(35px, 7vw, 65px) clamp(18px, 5vw, 45px);
+    border-radius: 38px;
+
+    background: rgba(101, 19, 43, 0.84);
     color: white;
     text-align: center;
 
-    background: rgba(101, 19, 51, 0.58);
-    border: 1px solid rgba(255,255,255,0.18);
-
-    box-shadow: 0 22px 60px rgba(84,19,41,0.20);
+    box-shadow: 0 22px 60px rgba(84, 25, 43, 0.22);
 }
 
-/* PHOTO VISIBLE THROUGH MAROON CARD */
+/* Decorative paw prints */
 
-.hero::before {
-    content: "";
+.paw {
     position: absolute;
-    inset: -18px;
-    z-index: -2;
-
-    background-image:
-        url("./her-photo.jpg");
-
-    background-position: center 38%;
-    background-size: cover;
-    background-repeat: no-repeat;
-
-    filter: blur(9px);
-    transform: scale(1.08);
-    opacity: 0.68;
-}
-
-/* LIGHT MAROON TINT */
-
-.hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background: linear-gradient(
-        180deg,
-        rgba(101, 29, 50, 0.34),
-        rgba(101, 29, 50, 0.64)
-    );
-
+    font-size: 25px;
+    opacity: .32;
     pointer-events: none;
+    animation: pawFloat 4s ease-in-out infinite;
+}
+
+.paw.one {
+    top: 30%;
+    left: 5%;
+}
+
+.paw.two {
+    top: 55%;
+    right: 5%;
+    animation-delay: 1s;
+}
+
+.paw.three {
+    bottom: 7%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+@keyframes pawFloat {
+    0%, 100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-12px) rotate(10deg); }
 }
 
 .puppies {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 40px;
-    margin-bottom: 30px;
-    font-size: 43px;
+    gap: clamp(25px, 10vw, 75px);
+    margin-bottom: 35px;
+    font-size: clamp(32px, 6vw, 45px);
 }
 
-.puppy {
+.puppies span {
     animation: puppyBounce 2.5s ease-in-out infinite;
 }
 
-.puppy:nth-child(2) {
-    animation-delay: 0.5s;
+.puppies span:nth-child(2) {
+    animation-delay: .3s;
+}
+
+.puppies span:nth-child(3) {
+    animation-delay: .6s;
 }
 
 @keyframes puppyBounce {
@@ -172,253 +178,232 @@ body::after {
     50% { transform: translateY(-9px); }
 }
 
-.paw-center {
-    color: #ff65b0;
-    font-size: 35px;
-    line-height: 1.2;
-}
-
 .eyebrow {
-    font-size: 13px;
+    font-size: clamp(10px, 2.5vw, 15px);
     letter-spacing: 4px;
     line-height: 2;
-    margin-bottom: 18px;
+    margin-bottom: 28px;
+    opacity: .95;
 }
 
-.hero h2 {
+.hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(34px, 7vw, 55px);
-    line-height: 1.12;
     font-weight: 500;
-    margin-bottom: 18px;
+    font-size: clamp(34px, 7vw, 58px);
+    line-height: 1.12;
+    margin-bottom: 20px;
 }
 
 .subtitle {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(18px, 4vw, 26px);
+    font-size: clamp(17px, 4vw, 25px);
     margin-bottom: 45px;
 }
 
-/* COUNTDOWN BOXES */
+/* =================================
+   COUNTDOWN NUMBERS
+================================= */
 
 .countdown {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 13px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
     max-width: 650px;
-    margin: 0 auto 35px;
+    margin: auto;
 }
 
 .time-box {
-    background: rgba(255,255,255,0.97);
+    background: #fff;
     color: var(--maroon);
-    border-radius: 24px;
+    border-radius: 22px;
     padding: 20px 5px;
     min-width: 0;
 }
 
 .time-box strong {
     display: block;
-    font-size: clamp(24px, 5vw, 39px);
+    font-size: clamp(25px, 5vw, 38px);
     font-weight: 600;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
 }
 
-.time-box span {
-    display: block;
+.time-box small {
     font-size: 11px;
     letter-spacing: 3px;
-    margin-top: 8px;
 }
 
 .closing-line {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(17px, 4vw, 25px);
+    font-size: clamp(18px, 4vw, 25px);
+    margin-top: 36px;
 }
 
-/* FLOATING PAWS */
+/* =================================
+   PAW DECORATIONS
+================================= */
 
-.paw {
-    position: fixed;
-    z-index: 2;
-    pointer-events: none;
-    color: #087ac4;
-    opacity: 0.55;
-    font-size: 24px;
-    animation: floatPaw 8s linear infinite;
-}
-
-@keyframes floatPaw {
-    0% {
-        transform: translateY(110vh) rotate(0deg);
-        opacity: 0;
-    }
-    15% { opacity: 0.55; }
-    85% { opacity: 0.35; }
-    100% {
-        transform: translateY(-15vh) rotate(35deg);
-        opacity: 0;
-    }
-}
-
-/* DECORATION */
-
-.decorations {
-    text-align: center;
-    margin: 40px auto 20px;
-    font-size: 32px;
+.paw-divider {
     display: flex;
     justify-content: center;
-    gap: 65px;
     align-items: center;
+    gap: clamp(30px, 10vw, 75px);
+    margin: 45px auto 28px;
+    font-size: 27px;
 }
 
-.decorations .heart {
-    color: var(--maroon);
+.paw-divider .heart {
     font-size: 42px;
+    color: var(--maroon);
 }
 
-.footer {
+.paw-divider span:not(.heart) {
+    color: #0877bd;
+    animation: pawFloat 3s ease-in-out infinite;
+}
+
+.bottom-text {
     text-align: center;
-    color: #91606f;
-    line-height: 2;
-    margin-top: 20px;
-    font-size: 15px;
+    font-size: clamp(13px, 3.5vw, 19px);
+    color: #895665;
+    margin: 25px 0;
 }
 
-/* BIRTHDAY SURPRISE BUTTON */
+.signature {
+    text-align: center;
+    font-size: 15px;
+    color: #956b77;
+    margin-top: 42px;
+}
 
-.surprise-btn {
+/* =================================
+   FLOATING BIRTHDAY CARD BUTTON
+================================= */
+
+.surprise-button {
     position: fixed;
-    z-index: 10;
-    bottom: 25px;
-    right: 25px;
+    z-index: 5;
+    right: 22px;
+    bottom: 22px;
 
-    background: #790e3c;
-    color: white;
     border: none;
     border-radius: 50px;
     padding: 17px 25px;
+
+    background: #720d32;
+    color: white;
     font-family: 'Poppins', sans-serif;
     font-size: 16px;
 
-    box-shadow: 0 10px 30px rgba(84,19,41,0.25);
     cursor: pointer;
-    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(80, 13, 35, .25);
+    transition: .25s;
 }
 
-.surprise-btn:hover {
+.surprise-button:hover {
     transform: translateY(-4px);
+    background: #8c1743;
 }
 
-/* BIRTHDAY CARD MODAL */
+/* =================================
+   BIRTHDAY WISH MODAL
+================================= */
 
 .modal {
-    display: none;
     position: fixed;
     inset: 0;
-    z-index: 20;
+    z-index: 10;
 
-    background: rgba(35, 5, 19, 0.72);
-    backdrop-filter: blur(9px);
-
-    align-items: center;
+    display: none;
     justify-content: center;
-    padding: 18px;
+    align-items: center;
+
+    padding: 20px;
+    background: rgba(35, 8, 19, .65);
+    backdrop-filter: blur(7px);
 }
 
 .modal.show {
     display: flex;
 }
 
-.birthday-card {
+.wish-card {
     position: relative;
     width: 100%;
-    max-width: 430px;
-    max-height: 88vh;
-    overflow-y: auto;
+    max-width: 460px;
+    padding: 40px 27px;
 
-    background: #fff8f8;
-    border: 2px solid #e8c6d2;
-    border-radius: 28px;
-    padding: 35px 25px;
     text-align: center;
+    background: #fff9f8;
+    color: var(--maroon);
+    border: 2px solid #e9c6d0;
+    border-radius: 28px;
 
-    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-    animation: cardAppear 0.6s ease;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    animation: cardOpen .45s ease;
 }
 
-@keyframes cardAppear {
+@keyframes cardOpen {
     from {
         opacity: 0;
-        transform: scale(0.8) translateY(20px);
+        transform: translateY(25px) scale(.94);
     }
     to {
         opacity: 1;
-        transform: scale(1) translateY(0);
+        transform: translateY(0) scale(1);
     }
 }
 
-.card-heart {
-    font-size: 60px;
-    color: #9b174c;
-    margin-bottom: 12px;
+.wish-heart {
+    font-size: 48px;
+    margin-bottom: 15px;
 }
 
-.birthday-card h2 {
+.wish-card h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 34px;
-    color: var(--maroon);
+    font-size: 32px;
     margin-bottom: 18px;
 }
 
-.birthday-card p {
-    color: #80515f;
+.wish-card p {
     font-size: 15px;
-    line-height: 2;
-    margin-bottom: 16px;
+    line-height: 1.9;
+    color: #805060;
 }
 
-.card-close {
+.wish-card .closing {
+    margin-top: 22px;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}
+
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 17px;
     border: none;
-    border-radius: 30px;
-    padding: 12px 30px;
-    color: white;
-    background: var(--maroon);
-    font-family: inherit;
+    background: transparent;
+    color: var(--maroon);
+    font-size: 27px;
     cursor: pointer;
-    margin-top: 10px;
 }
 
-.lock-message {
-    font-size: 13px;
-    margin-top: 10px;
-    opacity: 0.8;
-}
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
 
-/* MOBILE */
-
-@media (max-width: 480px) {
+@media(max-width: 480px) {
     .page {
-        padding: 22px 4% 100px;
+        padding: 24px 4% 100px;
     }
 
     .topbar {
-        margin-bottom: 28px;
-    }
-
-    .love-label {
-        padding: 9px 13px;
-        font-size: 12px;
+        margin-bottom: 38px;
     }
 
     .hero {
         border-radius: 30px;
-        padding: 35px 15px;
-    }
-
-    .puppies {
-        gap: 30px;
-        font-size: 37px;
+        padding: 40px 15px;
     }
 
     .countdown {
@@ -426,62 +411,77 @@ body::after {
     }
 
     .time-box {
-        padding: 19px 3px;
-        border-radius: 21px;
+        border-radius: 19px;
+        padding: 17px 2px;
     }
 
-    .time-box span {
+    .time-box small {
         font-size: 9px;
         letter-spacing: 2px;
     }
 
-    .decorations {
-        gap: 45px;
+    .eyebrow {
+        letter-spacing: 3px;
     }
 
-    .surprise-btn {
+    .surprise-button {
         right: 15px;
-        bottom: 18px;
+        bottom: 16px;
         font-size: 14px;
         padding: 15px 20px;
     }
 }
 
-@media (min-width: 900px) {
-    .page {
-        max-width: 1100px;
-        margin: auto;
+@media(max-width: 350px) {
+    .countdown {
+        gap: 6px;
+    }
+
+    .time-box strong {
+        font-size: 23px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- FIXED PHOTO LAYERS -->
+<div id="photo-background"></div>
+<div id="photo-overlay"></div>
+
 <main class="page">
 
+    <!-- HEADER -->
     <header class="topbar">
-        <h1>A Special Day ♡</h1>
+        <div class="brand">A Special Day ♡</div>
         <div class="love-label">Made with love</div>
     </header>
 
+    <!-- COUNTDOWN -->
     <section class="hero">
 
+        <div class="paw one">🐾</div>
+        <div class="paw two">🐾</div>
+        <div class="paw three">🐾</div>
+
         <div class="puppies">
-            <span class="puppy">🐶</span>
-            <span class="paw-center">🐾</span>
-            <span class="puppy">🐶</span>
+            <span>🐶</span>
+            <span>🐾</span>
+            <span>🐶</span>
         </div>
 
-        <p class="eyebrow">
+        <div class="eyebrow">
             A LITTLE COUNTDOWN FOR SOMEONE SPECIAL
-        </p>
+        </div>
 
-        <h2 id="mainTitle">
-            Something Beautiful<br>Is Coming...
-        </h2>
+        <h1 id="main-heading">
+            Something Beautiful<br>
+            Is Coming...
+        </h1>
 
-        <p class="subtitle" id="subTitle">
+        <p class="subtitle" id="subtitle">
             Counting down to your special day
         </p>
 
@@ -489,85 +489,91 @@ body::after {
 
             <div class="time-box">
                 <strong id="days">00</strong>
-                <span>DAYS</span>
+                <small>DAYS</small>
             </div>
 
             <div class="time-box">
                 <strong id="hours">00</strong>
-                <span>HOURS</span>
+                <small>HOURS</small>
             </div>
 
             <div class="time-box">
                 <strong id="minutes">00</strong>
-                <span>MINS</span>
+                <small>MINS</small>
             </div>
 
             <div class="time-box">
                 <strong id="seconds">00</strong>
-                <span>SECS</span>
+                <small>SECS</small>
             </div>
 
         </div>
 
-        <p class="closing-line" id="closingLine">
-            ♡ Every second brings us closer ♡
+        <p class="closing-line" id="closing-line">
+            ♡ The wait is almost over ♡
         </p>
 
     </section>
 
-    <div class="decorations">
+    <!-- PAW DIVIDER -->
+    <div class="paw-divider">
         <span>🐾</span>
         <span class="heart">♡</span>
         <span>🐾</span>
     </div>
 
-    <footer class="footer">
-        <p>A few little paws are helping count down. 🐶</p>
-        <br>
-        <p>Made especially for someone special ♡</p>
-    </footer>
+    <p class="bottom-text">
+        A few little paws are helping count down. 🐶
+    </p>
+
+    <p class="signature">
+        Made especially for someone special ♡
+    </p>
 
 </main>
 
 <!-- SURPRISE BUTTON -->
-
-<button class="surprise-btn" id="surpriseBtn">
+<button class="surprise-button" id="surprise-button">
     🔒 A little surprise awaits...
 </button>
 
-<!-- BIRTHDAY WISH CARD -->
+<!-- BIRTHDAY CARD MODAL -->
+<div class="modal" id="birthday-modal">
 
-<div class="modal" id="birthdayModal">
+    <div class="wish-card">
 
-    <div class="birthday-card">
-
-        <div class="card-heart">♡</div>
-
-        <h2>Happy Birthday, Adrii! ♡</h2>
-
-        <p>
-            Today is all about celebrating you.
-            May your life always be filled with happiness,
-            beautiful memories, endless smiles and countless
-            reasons to be grateful.
-        </p>
-
-        <p>
-            Keep shining, keep smiling, and never stop being
-            the wonderful person you are.
-        </p>
-
-        <p>
-            You deserve all the beautiful things life has to offer.
-        </p>
-
-        <p>
-            With warmest wishes ♡
-        </p>
-
-        <button class="card-close" id="closeCard">
-            Close ♡
+        <button class="close-button" id="close-modal">
+            ×
         </button>
+
+        <div class="wish-heart">♡</div>
+
+        <h2 id="wish-heading">A Special Wish</h2>
+
+        <p id="wish-message">
+            Happy Birthday, Adrii! ♡
+
+            <br><br>
+
+            May your special day bring you endless
+            happiness, beautiful memories, genuine
+            smiles, and countless reasons to feel
+            grateful.
+
+            <br><br>
+
+            May this new chapter of your life be
+            filled with beautiful moments and
+            wonderful surprises.
+
+            <br><br>
+
+            Keep smiling and keep being you.
+        </p>
+
+        <p class="closing">
+            With warm wishes ♡
+        </p>
 
     </div>
 
@@ -575,60 +581,67 @@ body::after {
 
 <script>
 
-/* BIRTHDAY DATE: BANGLADESH TIME */
+/* =================================
+   BIRTHDAY DATE
+   8 JANUARY 2027
+   BANGLADESH TIME (UTC+6)
+================================= */
 
 const birthday = new Date("2027-01-08T00:00:00+06:00");
 
-const daysEl = document.getElementById("days");
-const hoursEl = document.getElementById("hours");
-const minutesEl = document.getElementById("minutes");
-const secondsEl = document.getElementById("seconds");
-
-const mainTitle = document.getElementById("mainTitle");
-const subTitle = document.getElementById("subTitle");
-const closingLine = document.getElementById("closingLine");
-
-const surpriseBtn = document.getElementById("surpriseBtn");
-const birthdayModal = document.getElementById("birthdayModal");
-const closeCard = document.getElementById("closeCard");
-
-let birthdayStarted = false;
-
-/* COUNTDOWN */
+/* =================================
+   COUNTDOWN FUNCTION
+================================= */
 
 function updateCountdown() {
 
-    const now = Date.now();
-    const difference = birthday.getTime() - now;
+    const now = new Date();
+    const difference = birthday.getTime() - now.getTime();
+
+    const button = document.getElementById("surprise-button");
+    const heading = document.getElementById("main-heading");
+    const subtitle = document.getElementById("subtitle");
+    const closing = document.getElementById("closing-line");
+    const countdown = document.getElementById("countdown");
 
     if (difference <= 0) {
 
-        birthdayStarted = true;
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
 
-        daysEl.textContent = "00";
-        hoursEl.textContent = "00";
-        minutesEl.textContent = "00";
-        secondsEl.textContent = "00";
+        heading.innerHTML = "Happy Birthday,<br>Adrii! ♡";
+        subtitle.textContent = "Today is all about you.";
+        closing.textContent = "♡ Have the most beautiful day ♡";
 
-        mainTitle.innerHTML = "Happy Birthday! ♡";
-        subTitle.textContent = "Today is your special day!";
-        closingLine.textContent = "♡ May your day be as beautiful as you are ♡";
-
-        surpriseBtn.textContent = "💌 Open Your Birthday Wish";
+        button.textContent = "💌 Open Your Birthday Card";
 
         return;
     }
 
     const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
 
-    daysEl.textContent = String(days).padStart(2, "0");
-    hoursEl.textContent = String(hours).padStart(2, "0");
-    minutesEl.textContent = String(minutes).padStart(2, "0");
-    secondsEl.textContent = String(seconds).padStart(2, "0");
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
 
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
 }
 
 /* UPDATE EVERY SECOND */
@@ -636,61 +649,54 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* SURPRISE CARD LOCK */
+/* =================================
+   BIRTHDAY CARD LOCK SYSTEM
+================================= */
 
-surpriseBtn.addEventListener("click", function() {
+const surpriseButton =
+    document.getElementById("surprise-button");
 
-    if (Date.now() < birthday.getTime()) {
+const modal =
+    document.getElementById("birthday-modal");
 
-        alert("A little more patience! ♡ Your surprise unlocks on 8 January 2027.");
+const closeModal =
+    document.getElementById("close-modal");
 
-        return;
-    }
-
-    birthdayModal.classList.add("show");
-
-});
-
-/* CLOSE BIRTHDAY CARD */
-
-closeCard.addEventListener("click", function() {
-    birthdayModal.classList.remove("show");
-});
-
-/* CLOSE WHEN CLICKING OUTSIDE CARD */
-
-birthdayModal.addEventListener("click", function(event) {
-
-    if (event.target === birthdayModal) {
-        birthdayModal.classList.remove("show");
-    }
-
-});
-
-/* FLOATING PAW PRINTS */
-
-function createPaw() {
-
-    const paw = document.createElement("div");
-
-    paw.className = "paw";
-    paw.textContent = "🐾";
-
-    paw.style.left = Math.random() * 95 + "vw";
-    paw.style.animationDuration = (7 + Math.random() * 7) + "s";
-    paw.style.fontSize = (18 + Math.random() * 15) + "px";
-
-    document.body.appendChild(paw);
-
-    setTimeout(function() {
-        paw.remove();
-    }, 15000);
-
+function birthdayHasStarted() {
+    return new Date().getTime() >= birthday.getTime();
 }
 
-/* CREATE PAWS PERIODICALLY */
+surpriseButton.addEventListener("click", function() {
 
-setInterval(createPaw, 1800);
+    if (birthdayHasStarted()) {
+
+        modal.classList.add("show");
+
+    } else {
+
+        alert(
+            "A little surprise is waiting for 8 January 2027. ♡"
+        );
+
+    }
+
+});
+
+closeModal.addEventListener("click", function() {
+    modal.classList.remove("show");
+});
+
+modal.addEventListener("click", function(event) {
+
+    if (event.target === modal) {
+        modal.classList.remove("show");
+    }
+
+});
+
+/* =================================
+   END
+================================= */
 
 </script>
 
