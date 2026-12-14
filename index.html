@@ -10,38 +10,78 @@
 <style>
 :root {
   --maroon: #651d32;
-  --maroon-dark: #421221;
-  --rose: #f1e5e8;
-  --cream: #faf8f6;
-  --ink: #4b1b2b;
+  --dark: #451526;
+  --cream: #fffafa;
+  --rose: #f3e5e9;
+  --ink: #651d32;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
+  isolation: isolate;
+  position: relative;
   color: var(--ink);
-  background:
-    radial-gradient(circle at 10% 10%, #f3e5e9 0, transparent 28rem),
-    radial-gradient(circle at 90% 85%, #f4e8eb 0, transparent 25rem),
-    var(--cream);
   font-family: Georgia, "Times New Roman", serif;
   overflow-x: hidden;
+  background: #f8edef;
 }
+
+/* =================================
+   FULL WEBSITE PHOTO BACKGROUND
+================================= */
+
+.page-background {
+  position: fixed;
+  inset: -15px;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-background img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: blur(10px);
+  transform: scale(1.05);
+}
+
+/* SOFT WHITE OVERLAY */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 249, 250, 0.79);
+  pointer-events: none;
+}
+
+/* =================================
+   MAIN PAGE
+================================= */
 
 .page {
   width: min(920px, 92vw);
   margin: 0 auto;
-  padding: 28px 0 80px;
+  padding: 28px 0 100px;
 }
 
 header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
   margin-bottom: 24px;
 }
@@ -55,81 +95,49 @@ header h1 {
 .tag {
   border: 1px solid #e5cbd3;
   border-radius: 999px;
-  padding: 8px 13px;
+  padding: 9px 15px;
+  background: rgba(255,255,255,.75);
   color: var(--maroon);
-  font: .78rem Arial, sans-serif;
-  background: #fff9;
+  font: .85rem Arial, sans-serif;
+  white-space: nowrap;
 }
 
-/* MAIN BIRTHDAY SECTION */
+/* =================================
+   MAROON COUNTDOWN CARD
+================================= */
 
 .hero {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   border-radius: 28px;
-  padding: clamp(25px, 6vw, 52px) 20px 34px;
-  background: transparent;
+  padding: clamp(25px, 6vw, 52px) 20px 35px;
+  background: rgba(101, 29, 50, .94);
   color: white;
   text-align: center;
-  box-shadow: 0 22px 60px #54192b24;
-}
-
-/* PHOTO BACKGROUND */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: -18px;
-  z-index: 0;
-
-  background-image:
-    linear-gradient(#4a1229a8, #651d32bd),
-    url("https://joachimbadhon-star.github.io/Birthday-girl-Adrii-/her-photo.jpg?v=2");
-
-  background-position: center 42%;
-  background-size: cover;
-  background-repeat: no-repeat;
-
-  filter: blur(7px);
-  transform: scale(1.06);
-  opacity: .65;
-}
-
-/* MAROON OVERLAY */
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    180deg,
-    #651d3280,
-    #651d32d9
-  );
-}
-
-/* KEEP CONTENT ABOVE THE PHOTO */
-.hero > * {
-  position: relative;
-  z-index: 2;
+  box-shadow: 0 22px 60px #54192b30;
 }
 
 .puppy {
   font-family: Arial, sans-serif;
   font-size: 2rem;
-  letter-spacing: .35rem;
-  margin-bottom: 12px;
+  letter-spacing: .3rem;
+  margin-bottom: 15px;
   animation: bob 2.5s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
 }
 
 .pawprint {
   display: inline-block;
-  filter: grayscale(1) sepia(1) saturate(5) hue-rotate(285deg);
-}
-
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+  color: #f5a0c7;
 }
 
 .eyebrow {
@@ -137,10 +145,11 @@ header h1 {
   letter-spacing: .19em;
   text-transform: uppercase;
   color: #f4dce4;
+  line-height: 1.6;
 }
 
 .hero h2 {
-  margin: 12px 0 8px;
+  margin: 13px 0 9px;
   font-size: clamp(2rem, 7vw, 3.8rem);
   line-height: 1.05;
   font-weight: normal;
@@ -148,13 +157,13 @@ header h1 {
 
 .subtitle {
   color: #f5dfe6;
-  font-size: 1rem;
-  margin: 0 auto 27px;
+  font-size: clamp(.95rem, 3vw, 1.2rem);
+  margin: 0 auto 28px;
   max-width: 520px;
   line-height: 1.6;
 }
 
-/* COUNTDOWN */
+/* COUNTDOWN BOXES */
 
 .countdown {
   display: grid;
@@ -167,8 +176,8 @@ header h1 {
 .timebox {
   background: #fff;
   color: var(--maroon);
-  border-radius: 15px;
-  padding: 15px 5px 12px;
+  border-radius: 17px;
+  padding: 17px 4px 14px;
   box-shadow: 0 5px 18px #2b0b171c;
 }
 
@@ -180,47 +189,62 @@ header h1 {
 
 .unit {
   display: block;
-  margin-top: 8px;
+  margin-top: 9px;
   font: .65rem Arial, sans-serif;
-  letter-spacing: .12em;
+  letter-spacing: .15em;
 }
 
 .footnote {
-  margin: 22px 0 0;
+  margin: 24px 0 0;
   color: #f5dfe6;
-  font-size: .9rem;
+  font-size: 1rem;
 }
 
-/* DECORATIONS */
+/* =================================
+   DECORATIVE PAW PRINTS
+================================= */
 
 .decor {
   text-align: center;
-  margin: 25px 0 18px;
+  margin: 28px 0 20px;
   color: var(--maroon);
-  font: 1.45rem Arial, sans-serif;
+  font: 1.5rem Arial, sans-serif;
   letter-spacing: .6rem;
 }
 
 .little-note {
   text-align: center;
   color: #8b5264;
-  font: .85rem Arial, sans-serif;
+  font: .9rem Arial, sans-serif;
+  line-height: 1.6;
 }
 
 .paw {
   position: fixed;
   z-index: 0;
   pointer-events: none;
-  opacity: .12;
-  color: var(--maroon);
+  opacity: .15;
+  color: #c66c91;
   font: 2rem Arial, sans-serif;
   animation: drift 13s linear infinite;
-  filter: grayscale(1) sepia(1) saturate(5) hue-rotate(285deg);
 }
 
-.paw.p1 { left: 4%; top: 24%; }
-.paw.p2 { right: 5%; top: 56%; animation-delay: -5s; }
-.paw.p3 { left: 12%; bottom: 8%; animation-delay: -9s; }
+.paw.p1 {
+  left: 4%;
+  top: 24%;
+}
+
+.paw.p2 {
+  right: 5%;
+  top: 56%;
+  animation-delay: -5s;
+}
+
+.paw.p3 {
+  left: 12%;
+  bottom: 8%;
+  animation-delay: -9s;
+}
 
 @keyframes drift {
   0% {
@@ -228,7 +252,7 @@ header h1 {
     opacity: 0;
   }
   20%, 80% {
-    opacity: .14;
+    opacity: .16;
   }
   100% {
     transform: translateY(-100px) rotate(18deg);
@@ -236,52 +260,81 @@ header h1 {
   }
 }
 
-/* BIRTHDAY WISH BUTTON */
+/* =================================
+   BIRTHDAY WISH BUTTON
+================================= */
 
 .wish-launch {
   position: fixed;
   right: 18px;
   bottom: 18px;
-  z-index: 5;
+  z-index: 10;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   border: 1px solid #e4c5cf;
   border-radius: 999px;
-  padding: 12px 16px;
+  padding: 14px 18px;
   color: white;
   background: var(--maroon);
   box-shadow: 0 8px 28px #42122135;
   font: .9rem Arial, sans-serif;
   cursor: pointer;
-  transition: transform .2s, opacity .2s;
+  transition: transform .2s;
 }
 
 .wish-launch:hover {
   transform: translateY(-3px);
 }
 
-.wish-launch .lock {
+.lock {
   font-size: 1rem;
 }
 
-/* WISH CARD */
+/* =================================
+   LOCKED MESSAGE
+================================= */
+
+.locked-message {
+  display: none;
+  position: fixed;
+  right: 18px;
+  bottom: 82px;
+  z-index: 11;
+  width: min(300px, calc(100vw - 36px));
+  padding: 17px;
+  border-radius: 17px;
+  background: #fffafa;
+  border: 1px solid #ead5dc;
+  box-shadow: 0 12px 35px #42122130;
+  color: var(--maroon);
+  font: .9rem/1.6 Arial, sans-serif;
+}
+
+.locked-message.show {
+  display: block;
+}
+
+/* =================================
+   BIRTHDAY WISH CARD
+================================= */
 
 .wish-panel {
   position: fixed;
   right: 18px;
-  bottom: 78px;
-  z-index: 6;
+  bottom: 82px;
+  z-index: 12;
   width: min(350px, calc(100vw - 36px));
   max-height: 75vh;
-  overflow: auto;
-  padding: 22px;
+  overflow-y: auto;
+  padding: 23px;
   border-radius: 22px;
   background: #fffaf8;
   color: var(--ink);
   border: 1px solid #ead5dc;
   box-shadow: 0 18px 55px #42122135;
-  transform: translateY(12px) scale(.98);
+
+  transform: translateY(15px) scale(.97);
   opacity: 0;
   pointer-events: none;
   transition: opacity .25s, transform .25s;
@@ -294,9 +347,9 @@ header h1 {
 }
 
 .wish-panel h3 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: var(--maroon);
-  font-size: 1.8rem;
+  font-size: 1.75rem;
   text-align: center;
   font-weight: normal;
 }
@@ -305,96 +358,85 @@ header h1 {
   display: block;
   text-align: center;
   font: 2.5rem Arial, sans-serif;
-  margin: 5px 0 15px;
+  margin: 10px 0 16px;
 }
 
 .wish-panel p {
-  line-height: 1.65;
+  line-height: 1.7;
   text-align: center;
-  margin: 10px 0;
+  margin: 12px 0;
 }
 
 .wish-panel .signoff {
-  color: #8b5264;
+  color: #966174;
   font-size: .9rem;
 }
 
 .close {
   display: block;
-  margin: 16px auto 0;
+  margin: 18px auto 0;
   border: 0;
   border-radius: 999px;
   background: var(--maroon);
   color: white;
-  padding: 9px 17px;
+  padding: 10px 20px;
   cursor: pointer;
-}
-
-/* LOCKED MESSAGE */
-
-.locked-message {
-  display: none;
-  position: fixed;
-  right: 18px;
-  bottom: 78px;
-  z-index: 6;
-  width: min(300px, calc(100vw - 36px));
-  padding: 16px;
-  border-radius: 16px;
-  background: #fffaf8;
-  border: 1px solid #ead5dc;
-  box-shadow: 0 12px 35px #42122122;
-  color: var(--maroon);
-  font: .9rem/1.5 Arial, sans-serif;
-}
-
-.locked-message.show {
-  display: block;
+  font-size: .9rem;
 }
 
 footer {
   text-align: center;
-  margin-top: 28px;
+  margin-top: 30px;
   color: #966b79;
-  font: .78rem Arial, sans-serif;
+  font: .8rem Arial, sans-serif;
 }
 
-/* MOBILE RESPONSIVE */
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
 
 @media (max-width: 420px) {
+
   .page {
-    padding-top: 20px;
+    padding-top: 22px;
   }
 
   header {
-    align-items: flex-start;
+    align-items: center;
   }
 
   .tag {
-    font-size: .68rem;
+    font-size: .72rem;
+    padding: 8px 11px;
   }
 
   .countdown {
-    gap: 6px;
+    gap: 7px;
   }
 
   .timebox {
-    padding: 13px 2px 10px;
+    padding: 14px 2px 11px;
+    border-radius: 15px;
   }
 
   .unit {
     font-size: .57rem;
   }
 
+  .hero {
+    border-radius: 27px;
+  }
+
   .wish-launch {
-    right: 12px;
-    bottom: 12px;
+    right: 13px;
+    bottom: 13px;
+    padding: 13px 16px;
   }
 
   .wish-panel,
   .locked-message {
-    right: 12px;
-    bottom: 72px;
+    right: 13px;
+    bottom: 76px;
   }
 }
 </style>
@@ -402,117 +444,141 @@ footer {
 
 <body>
 
+<!-- FULL SCREEN PHOTOGRAPH -->
+
+<div class="page-background">
+  <img
+    src="https://joachimbadhon-star.github.io/Birthday-girl-Adrii-/her-photo.jpg"
+    alt=""
+  >
+</div>
+
+<!-- FLOATING PAW PRINTS -->
+
 <span class="paw p1" aria-hidden="true">🐾</span>
 <span class="paw p2" aria-hidden="true">🐾</span>
 <span class="paw p3" aria-hidden="true">🐾</span>
 
 <main class="page">
 
-<header>
-  <h1>A Special Day ♡</h1>
-  <span class="tag">Made with love</span>
-</header>
+  <!-- HEADER -->
 
-<section class="hero" aria-label="Birthday countdown">
+  <header>
+    <h1>A Special Day ♡</h1>
+    <span class="tag">Made with love</span>
+  </header>
 
-  <div class="puppy" aria-hidden="true">
-    🐶　<span class="pawprint">🐾</span>　🐶
+  <!-- COUNTDOWN -->
+
+  <section class="hero" aria-label="Birthday countdown">
+
+    <div class="puppy" aria-hidden="true">
+      🐶　<span class="pawprint">🐾</span>　🐶
+    </div>
+
+    <div class="eyebrow">
+      A little countdown for someone special
+    </div>
+
+    <h2 id="headline">
+      Something Beautiful<br>Is Coming...
+    </h2>
+
+    <p class="subtitle" id="subtitle">
+      Counting down to your special day
+    </p>
+
+    <div class="countdown">
+
+      <div class="timebox">
+        <span class="number" id="days">00</span>
+        <span class="unit">DAYS</span>
+      </div>
+
+      <div class="timebox">
+        <span class="number" id="hours">00</span>
+        <span class="unit">HOURS</span>
+      </div>
+
+      <div class="timebox">
+        <span class="number" id="minutes">00</span>
+        <span class="unit">MINS</span>
+      </div>
+
+      <div class="timebox">
+        <span class="number" id="seconds">00</span>
+        <span class="unit">SECS</span>
+      </div>
+
+    </div>
+
+    <p class="footnote">
+      ♡ Every second brings us closer ♡
+    </p>
+
+  </section>
+
+  <!-- PAW DECORATION -->
+
+  <div class="decor" aria-hidden="true">
+    <span class="pawprint">🐾</span>　♡　<span class="pawprint">🐾</span>
   </div>
 
-  <div class="eyebrow">
-    A little countdown for someone special
-  </div>
-
-  <h2 id="headline">
-    Something Beautiful<br>Is Coming...
-  </h2>
-
-  <p class="subtitle" id="subtitle">
-    Counting down to your special day
+  <p class="little-note">
+    A few little paws are helping count down. 🐶
   </p>
 
-  <div class="countdown">
-
-    <div class="timebox">
-      <span class="number" id="days">00</span>
-      <span class="unit">DAYS</span>
-    </div>
-
-    <div class="timebox">
-      <span class="number" id="hours">00</span>
-      <span class="unit">HOURS</span>
-    </div>
-
-    <div class="timebox">
-      <span class="number" id="minutes">00</span>
-      <span class="unit">MINS</span>
-    </div>
-
-    <div class="timebox">
-      <span class="number" id="seconds">00</span>
-      <span class="unit">SECS</span>
-    </div>
-
-  </div>
-
-  <p class="footnote">
-    ♡ Every second brings us closer ♡
-  </p>
-
-</section>
-
-<div class="decor" aria-hidden="true">
-  <span class="pawprint">🐾</span>　♡　<span class="pawprint">🐾</span>
-</div>
-
-<p class="little-note">
-  A few little paws are helping count down. 🐶
-</p>
-
-<footer>
-  Made especially for someone special ♡
-</footer>
+  <footer>
+    Made especially for someone special ♡
+  </footer>
 
 </main>
 
 <!-- BIRTHDAY BUTTON -->
 
-<button class="wish-launch" id="wishButton"
+<button
+  class="wish-launch"
+  id="wishButton"
   type="button"
   aria-expanded="false"
-  aria-controls="wishPanel">
-
+  aria-controls="wishPanel"
+>
   <span class="lock" id="buttonIcon">🔒</span>
   <span id="buttonText">A little surprise awaits...</span>
-
 </button>
 
 <!-- LOCKED MESSAGE -->
 
-<aside class="locked-message" id="lockedMessage" role="status">
-
+<aside
+  class="locked-message"
+  id="lockedMessage"
+  role="status"
+>
   There's something here, but it's not time yet.
   Come back when your birthday begins. ♡
 
   <div style="text-align:right;margin-top:8px;font-size:.75rem;letter-spacing:.08em">
     LOCKED UNTIL BIRTHDAY
   </div>
-
 </aside>
 
 <!-- BIRTHDAY WISH CARD -->
 
-<section class="wish-panel"
+<section
+  class="wish-panel"
   id="wishPanel"
   aria-label="Birthday wish"
-  aria-hidden="true">
+  aria-hidden="true"
+>
 
   <h3>Happy Birthday! ♡</h3>
 
   <span class="heart" aria-hidden="true">❤️</span>
 
   <p>
-    <em>“Some people make ordinary days feel a little more special...”</em>
+    <em>
+      "Some people make ordinary days feel a little more special..."
+    </em>
   </p>
 
   <p>
@@ -538,10 +604,16 @@ footer {
 
 </section>
 
+<!-- =================================
+     COUNTDOWN AND BIRTHDAY LOGIC
+================================= -->
+
 <script>
 
-// Birthday begins at midnight in Bangladesh (UTC+6).
-// 8 January 2027, 12:00 AM Bangladesh time.
+// January 8, 2027 at midnight in Bangladesh.
+// Bangladesh is UTC+6.
+// Therefore, midnight Bangladesh = January 7, 18:00 UTC.
+
 const birthday = new Date("2027-01-07T18:00:00Z");
 
 const $ = (id) => document.getElementById(id);
@@ -555,6 +627,7 @@ let unlocked = false;
 function updateCountdown() {
 
   const now = new Date();
+
   const distance = birthday.getTime() - now.getTime();
 
   if (distance <= 0) {
@@ -570,6 +643,7 @@ function updateCountdown() {
       "The wait is over. It's time to celebrate you. ♡";
 
     unlockWish();
+
     return;
   }
 
@@ -600,6 +674,8 @@ function updateCountdown() {
     String(seconds).padStart(2, "0");
 }
 
+// UNLOCK BIRTHDAY CARD
+
 function unlockWish() {
 
   unlocked = true;
@@ -612,10 +688,14 @@ function unlockWish() {
   lockedMessage.classList.remove("show");
 }
 
+// WISH BUTTON
+
 wishButton.addEventListener("click", () => {
 
   if (!unlocked) {
+
     lockedMessage.classList.toggle("show");
+
     return;
   }
 
@@ -630,7 +710,10 @@ wishButton.addEventListener("click", () => {
     "aria-expanded",
     String(isOpen)
   );
+
 });
+
+// CLOSE WISH CARD
 
 $("closeWish").addEventListener("click", () => {
 
@@ -639,7 +722,10 @@ $("closeWish").addEventListener("click", () => {
   wishPanel.setAttribute("aria-hidden", "true");
 
   wishButton.setAttribute("aria-expanded", "false");
+
 });
+
+// INITIALIZE
 
 updateCountdown();
 
