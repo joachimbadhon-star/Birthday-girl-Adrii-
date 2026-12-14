@@ -32,7 +32,7 @@
     .hero {
       position:relative; overflow:hidden; isolation:isolate;
       border-radius:28px; padding:clamp(25px,6vw,52px) 20px 34px;
-      background:var(--maroon); color:white; text-align:center;
+      background:transparent; color:white; text-align:center;
       box-shadow:0 22px 60px #54192b24;
     }
     .hero::before {
@@ -54,7 +54,7 @@
     .footnote { margin:22px 0 0; color:#f5dfe6; font-size:.9rem; }
     .decor { text-align:center; margin:25px 0 18px; color:var(--maroon); font:1.45rem Arial,sans-serif; letter-spacing:.6rem; }
     .little-note { text-align:center; color:#8b5264; font: .85rem Arial,sans-serif; }
-    .paw { position:fixed; z-index:0; pointer-events:none; opacity:.12; color:var(--maroon); font:2rem Arial,sans-serif; animation:drift 13s linear infinite; }
+    .paw { position:fixed; z-index:0; pointer-events:none; opacity:.12; color:var(--maroon); font:2rem Arial,sans-serif; animation:drift 13s linear infinite; filter:grayscale(1) sepia(1) saturate(5) hue-rotate(285deg); }
     .paw.p1{left:4%;top:24%;}.paw.p2{right:5%;top:56%;animation-delay:-5s}.paw.p3{left:12%;bottom:8%;animation-delay:-9s}
     @keyframes drift { 0%{transform:translateY(20px) rotate(-15deg);opacity:0} 20%{opacity:.14} 80%{opacity:.14} 100%{transform:translateY(-100px) rotate(18deg);opacity:0} }
 
