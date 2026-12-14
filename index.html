@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#651d32" />
+  <title>A Special Day ♡</title>
+  <style>
+    :root {
+      --maroon: #651d32;
+      --maroon-dark: #421221;
+      --rose: #f1e5e8;
+      --cream: #faf8f6;
+      --ink: #4b1b2b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #f3e5e9 0, transparent 28rem),
+        radial-gradient(circle at 90% 85%, #f4e8eb 0, transparent 25rem),
+        var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      overflow-x: hidden;
+    }
+    .page { width: min(920px, 92vw); margin: 0 auto; padding: 28px 0 80px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px; }
+    header h1 { margin:0; color:var(--maroon); font-size:clamp(1.35rem,4vw,2rem); letter-spacing:.02em; }
+    .tag { border:1px solid #e5cbd3; border-radius:999px; padding:8px 13px; color:var(--maroon); font: .78rem Arial,sans-serif; background:#fff9; }
+    .hero {
+      position:relative; overflow:hidden; isolation:isolate;
+      border-radius:28px; padding:clamp(25px,6vw,52px) 20px 34px;
+      background:transparent; color:white; text-align:center;
+      box-shadow:0 22px 60px #54192b24;
+    }
+    .hero::before {
+      content:""; position:absolute; inset:-18px; z-index:-2;
+      background:linear-gradient(#4a1229a8,#651d32bd), url("her-photo.jpg") center 42%/cover no-repeat;
+      filter:blur(7px); transform:scale(1.06); opacity:.48;
+    }
+    .hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#651d3280,#651d32e8); }
+    .puppy { font-family:Arial,sans-serif; font-size:2rem; letter-spacing:.35rem; margin-bottom:12px; animation:bob 2.5s ease-in-out infinite; }
+    .pawprint { display:inline-block; filter: grayscale(1) sepia(1) saturate(7) hue-rotate(285deg); }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    .eyebrow { font: .78rem Arial,sans-serif; letter-spacing:.19em; text-transform:uppercase; color:#f4dce4; }
+    .hero h2 { margin:12px 0 8px; font-size:clamp(2rem,7vw,3.8rem); line-height:1.05; font-weight:normal; }
+    .subtitle { color:#f5dfe6; font-size:1rem; margin:0 auto 27px; max-width:520px; line-height:1.6; }
+    .countdown { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; max-width:560px; margin:0 auto; }
+    .timebox { background:#fff; color:var(--maroon); border-radius:15px; padding:15px 5px 12px; box-shadow:0 5px 18px #2b0b171c; }
+    .number { display:block; font:700 clamp(1.65rem,6vw,2.5rem)/1 Arial,sans-serif; font-variant-numeric:tabular-nums; }
+    .unit { display:block; margin-top:8px; font: .65rem Arial,sans-serif; letter-spacing:.12em; }
+    .footnote { margin:22px 0 0; color:#f5dfe6; font-size:.9rem; }
+    .decor { text-align:center; margin:25px 0 18px; color:var(--maroon); font:1.45rem Arial,sans-serif; letter-spacing:.6rem; }
+    .little-note { text-align:center; color:#8b5264; font: .85rem Arial,sans-serif; }
+    .paw { position:fixed; z-index:0; pointer-events:none; opacity:.12; color:var(--maroon); font:2rem Arial,sans-serif; animation:drift 13s linear infinite; filter:grayscale(1) sepia(1) saturate(5) hue-rotate(285deg); }
+    .paw.p1{left:4%;top:24%;}.paw.p2{right:5%;top:56%;animation-delay:-5s}.paw.p3{left:12%;bottom:8%;animation-delay:-9s}
+    @keyframes drift { 0%{transform:translateY(20px) rotate(-15deg);opacity:0} 20%{opacity:.14} 80%{opacity:.14} 100%{transform:translateY(-100px) rotate(18deg);opacity:0} }
+
+    /* The sealed birthday note stays in the lower-right corner until Jan 8, 2027 in Dhaka. */
+    .wish-launch {
+      position:fixed; right:18px; bottom:18px; z-index:5;
+      display:flex; align-items:center; gap:9px;
+      border:1px solid #e4c5cf; border-radius:999px; padding:12px 16px;
+      color:white; background:var(--maroon); box-shadow:0 8px 28px #42122135;
+      font: .9rem Arial,sans-serif; cursor:pointer; transition:transform .2s,opacity .2s;
+    }
+    .wish-launch:hover { transform:translateY(-3px); }
+    .wish-launch:disabled { cursor:not-allowed; opacity:.92; }
+    .wish-launch .lock { font-size:1rem; }
+    .wish-panel {
+      position:fixed; right:18px; bottom:78px; z-index:6;
+      width:min(350px,calc(100vw - 36px)); max-height:75vh; overflow:auto;
+      padding:22px; border-radius:22px; background:#fffaf8; color:var(--ink);
+      border:1px solid #ead5dc; box-shadow:0 18px 55px #42122135;
+      transform:translateY(12px) scale(.98); opacity:0; pointer-events:none;
+      transition:opacity .25s,transform .25s;
+    }
+    .wish-panel.open { transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
+    .wish-panel h3 { margin:0 0 10px; color:var(--maroon); font-size:1.8rem; text-align:center; font-weight:normal; }
+    .wish-panel .heart { display:block; text-align:center; font:2.5rem Arial,sans-serif; margin:5px 0 15px; }
+    .wish-panel p { line-height:1.65; text-align:center; margin:10px 0; }
+    .wish-panel .signoff { color:#8b5264; font-size:.9rem; }
+    .close { display:block; margin:16px auto 0; border:0; border-radius:999px; background:var(--maroon); color:white; padding:9px 17px; cursor:pointer; }
+    .locked-message { display:none; position:fixed; right:18px; bottom:78px; z-index:6; width:min(300px,calc(100vw - 36px)); padding:16px; border-radius:16px; background:#fffaf8; border:1px solid #ead5dc; box-shadow:0 12px 35px #42122122; color:var(--maroon); font: .9rem/1.5 Arial,sans-serif; }
+    .locked-message.show { display:block; }
+    footer { text-align:center; margin-top:28px; color:#966b79; font: .78rem Arial,sans-serif; }
+    @media(max-width:420px) {
+      .page{padding-top:20px}
+      header{align-items:flex-start}
+      .tag{font-size:.68rem}
+      .countdown{gap:6px}
+      .timebox{padding:13px 2px 10px}
+      .unit{font-size:.57rem}
+      .wish-launch{right:12px;bottom:12px}
+      .wish-panel,.locked-message{right:12px;bottom:72px}
+    }
+  </style>
+</head>
+<body>
+  <span class="paw p1" aria-hidden="true">🐾</span>
+  <span class="paw p2" aria-hidden="true">🐾</span>
+  <span class="paw p3" aria-hidden="true">🐾</span>
+
+  <main class="page">
+    <header>
+      <h1>A Special Day ♡</h1>
+      <span class="tag">Made with love</span>
+    </header>
+
+    <section class="hero" aria-label="Birthday countdown">
+      <div class="puppy" aria-hidden="true">🐶　<span class="pawprint">🐾</span>　🐶</div>
+      <div class="eyebrow">A little countdown for someone special</div>
+      <h2 id="headline">Something Beautiful<br>Is Coming...</h2>
+      <p class="subtitle" id="subtitle">Counting down to your special day</p>
+
+      <div class="countdown" id="countdown">
+        <div class="timebox"><span class="number" id="days">00</span><span class="unit">DAYS</span></div>
+        <div class="timebox"><span class="number" id="hours">00</span><span class="unit">HOURS</span></div>
+        <div class="timebox"><span class="number" id="minutes">00</span><span class="unit">MINS</span></div>
+        <div class="timebox"><span class="number" id="seconds">00</span><span class="unit">SECS</span></div>
+      </div>
+      <p class="footnote">♡ Every second brings us closer ♡</p>
+    </section>
+
+    <div class="decor" aria-hidden="true"><span class="pawprint">🐾</span>　♡　<span class="pawprint">🐾</span></div>
+    <p class="little-note">A few little paws are helping count down. 🐶</p>
+    <footer>Made especially for someone special ♡</footer>
+  </main>
+
+  <button class="wish-launch" id="wishButton" type="button" aria-expanded="false" aria-controls="wishPanel">
+    <span class="lock" id="buttonIcon">🔒</span>
+    <span id="buttonText">A little surprise awaits...</span>
+  </button>
+
+  <aside class="locked-message" id="lockedMessage" role="status">
+    There's something here, but it's not time yet. Come back when your birthday begins. ♡
+    <div style="text-align:right;margin-top:8px;font-size:.75rem;letter-spacing:.08em">LOCKED UNTIL BIRTHDAY</div>
+  </aside>
+
+  <section class="wish-panel" id="wishPanel" aria-label="Birthday wish" aria-hidden="true">
+    <h3>Happy Birthday! ♡</h3>
+    <span class="heart" aria-hidden="true">❤️</span>
+    <p><em>“Some people make ordinary days feel a little more special...”</em></p>
+    <p>And today is all about celebrating one of those people.</p>
+    <p>May your days be filled with happiness, unexpected blessings, beautiful memories and all the little things that make you smile.</p>
+    <h3 style="font-size:1.25rem">You deserve a beautiful year ahead. ♡</h3>
+    <p class="signoff">With warmest wishes ♡</p>
+    <button class="close" id="closeWish" type="button">Close</button>
+  </section>
+
+  <script>
+    // Midnight at the start of 8 January 2027 in Bangladesh (UTC+6).
+    // This is 2027-01-07 18:00:00 UTC.
+    const birthday = new Date("2027-01-07T18:00:00Z");
+
+    const $ = (id) => document.getElementById(id);
+    const wishButton = $("wishButton");
+    const wishPanel = $("wishPanel");
+    const lockedMessage = $("lockedMessage");
+    let unlocked = false;
+
+    function updateCountdown() {
+      const now = new Date();
+      const distance = birthday.getTime() - now.getTime();
+
+      if (distance <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(id => $(id).textContent = "00");
+        $("headline").innerHTML = "Today Is<br>Your Special Day!";
+        $("subtitle").textContent = "The wait is over. It's time to celebrate you. ♡";
+        unlockWish();
+        return;
+      }
+
+      const days = Math.floor(distance / 86400000);
+      const hours = Math.floor((distance % 86400000) / 3600000);
+      const minutes = Math.floor((distance % 3600000) / 60000);
+      const seconds = Math.floor((distance % 60000) / 1000);
+
+      $("days").textContent = String(days).padStart(2, "0");
+      $("hours").textContent = String(hours).padStart(2, "0");
+      $("minutes").textContent = String(minutes).padStart(2, "0");
+      $("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    function unlockWish() {
+      unlocked = true;
+      wishButton.disabled = false;
+      $("buttonIcon").textContent = "♡";
+      $("buttonText").textContent = "Open your birthday wish";
+      lockedMessage.classList.remove("show");
+    }
+
+    wishButton.addEventListener("click", () => {
+      if (!unlocked) {
+        lockedMessage.classList.toggle("show");
+        return;
+      }
+      const isOpen = wishPanel.classList.toggle("open");
+      wishPanel.setAttribute("aria-hidden", String(!isOpen));
+      wishButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    $("closeWish").addEventListener("click", () => {
+      wishPanel.classList.remove("open");
+      wishPanel.setAttribute("aria-hidden", "true");
+      wishButton.setAttribute("aria-expanded", "false");
+    });
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
